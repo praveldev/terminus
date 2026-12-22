@@ -8,8 +8,8 @@ description: "Health checks for Pravel (Rust), the counterpart of @nestjs/termin
 ## Install
 
 ```toml
-pravel = { git = "https://github.com/praveldev/pravel" }
-pravel-terminus = { git = "https://github.com/praveldev/terminus" }
+pravel = "0.1.0"
+pravel-terminus = "0.1.0"
 ```
 
 Or `pravel add pravel-terminus`.

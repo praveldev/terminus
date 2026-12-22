@@ -1,4 +1,4 @@
-![Pravel Terminus: health checks](assets/banner.png)
+![Pravel Terminus: health checks](https://raw.githubusercontent.com/praveldev/terminus/main/assets/banner.png)
 
 # Pravel Terminus
 
@@ -6,12 +6,12 @@
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-orange.svg)](Cargo.toml)
 
-> **Status: in development and not ready for production.** `pravel-terminus` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. It is not on crates.io, and its API may change before 1.0.
+> **Status: in development and not ready for production.** `pravel-terminus` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. Its API may change before 1.0.
 
 `pravel-terminus` is the counterpart of `@nestjs/terminus`. The answer has the shape of NestJS: `status`, `info`, `error` and `details`, with 503 when a check is down. Every Rust block on this page is a doctest.
 
 ```toml
-pravel-terminus = { git = "https://github.com/praveldev/terminus" }
+pravel-terminus = "0.1.0"
 ```
 
 ## A health route
