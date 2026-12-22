@@ -1,0 +1,81 @@
+[workspace]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/praveldev/terminus"
+
+[workspace.dependencies]
+pravel = { git = "https://github.com/praveldev/pravel", version = "=0.1.0" }
+pravel-testing = { git = "https://github.com/praveldev/pravel", version = "=0.1.0" }
+fs4 = { version = "1.1.1", default-features = false }
+hyper = { version = "1", default-features = false, features = ["http1", "server"] }
+hyper-util = { version = "0.1", default-features = false, features = ["service", "tokio"] }
+http-body-util = "0.1.5"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.8.5"
+serde = "1"
+serde_json = "1"
+sysinfo = { version = "0.40.5", default-features = false }
+tokio = "1.55"
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+tracing = "0.1.45"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+indexing_slicing = "deny"
+
+[package]
+name = "pravel-terminus"
+description = "Health checks for pravel, the counterpart of @nestjs/terminus"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["health", "healthcheck", "monitoring", "web", "nestjs"]
+categories = ["web-programming"]
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["disk", "memory"]
+# `DiskHealthIndicator`.
+disk = ["dep:fs4"]
+# `MemoryHealthIndicator`.
+memory = ["dep:sysinfo"]
+# `https://` URLs for `HttpHealthIndicator`, with the certificate authorities of the system.
+tls = ["dep:rustls", "dep:tokio-rustls", "dep:rustls-native-certs"]
+
+[dependencies]
+pravel.workspace = true
+fs4 = { workspace = true, optional = true }
+http-body-util.workspace = true
+hyper = { workspace = true, features = ["client", "http1"] }
+hyper-util = { workspace = true, features = ["tokio"] }
+rustls = { workspace = true, optional = true }
+rustls-native-certs = { workspace = true, optional = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+sysinfo = { workspace = true, optional = true, features = ["system"] }
+tokio = { workspace = true, features = ["net", "rt", "sync", "time"] }
+tokio-rustls = { workspace = true, optional = true }
+tracing.workspace = true
+
+[dev-dependencies]
+pravel-testing.workspace = true
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt", "test-util", "time"] }
